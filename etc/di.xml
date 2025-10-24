@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="MageOS\RequireJsOptimizer\Service\RequireJsConfigReplacer">
+        <arguments>
+            <argument name="map" xsi:type="array">
+                <item name="vimeo" xsi:type="string">vimeo/player</item>
+                <item name="vimeoWrapper" xsi:type="string">vimeo/vimeo-wrapper</item>
+                <item name="loadPlayer" xsi:type="string">Magento_ProductVideo/js/load-player</item>
+                <item name="fotoramaVideoEvents" xsi:type="string">Magento_ProductVideo/js/fotorama-add-video-events</item>
+                <item name="catalogGallery" xsi:type="string">Magento_Catalog/js/gallery</item>
+                <item name="tabs" xsi:type="string">mage/tabs</item>
+                <item name="collapsible" xsi:type="string">mage/collapsible</item>
+            </argument>
+            <argument name="shim" xsi:type="array">
+                <item name="vimeoAPI" xsi:type="string">vimeoAPI</item>
+                <item name="Magento_ProductVideo/js/load-player" xsi:type="string">Magento_ProductVideo/js/load-player</item>
+                <item name="vimeo/player" xsi:type="string">vimeo/player</item>
+                <item name="mage/new-gallery" xsi:type="string">mage/new-gallery</item>
+                <item name="magnifier/magnifier" xsi:type="string">magnifier/magnifier</item>
+                <item name="jquery/ui" xsi:type="string">jquery/ui</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

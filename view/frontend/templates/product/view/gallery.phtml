@@ -1,0 +1,132 @@
+<?php
+use Magento\Catalog\Block\Product\View\Gallery;
+
+/**
+ * Product media data template
+ *
+ * @var $block Gallery
+ */
+
+?>
+
+<?php
+$images = $block->getGalleryImages()->getItems();
+$mainImage = current(array_filter($images, function ($img) use ($block) {
+    return $block->isMainImage($img);
+}));
+
+if (!empty($images) && empty($mainImage)) {
+    $mainImage = $block->getGalleryImages()->getFirstItem();
+}
+
+$helper = $block->getData('imageHelper');
+$mainImageData = $mainImage ?
+    $mainImage->getData('medium_image_url') :
+    $helper->getDefaultPlaceholderUrl('image');
+$imageWidth = $block->getImageAttribute('product_page_image_medium', 'width');
+$imageHeight = $block->getImageAttribute('product_page_image_medium', 'height');
+
+?>
+
+
+<div id="main-product-gallery" class="uk-slideshow" uk-slideshow="animation: push; ratio: 5:3;"
+    style="min-height: 400px; max-height: 50vh;"
+>
+    <div uk-grid class="uk-grid-small uk-flex-top">
+        <div class="uk-width-auto@m uk-width-1-1 uk-flex uk-flex-column@m uk-flex-row uk-flex-nowrap uk-flex-first@m uk-flex-last">
+            <div class="uk-overflow-auto uk-width-auto@m uk-width-1-1 uk-height-max-large">
+                <ul class="uk-visible@m uk-thumbnav uk-thumbnav-vertical uk-flex-column@m uk-flex-row uk-flex-wrap" uk-margin>
+                    <?php $thumbCounter = 0; foreach ($images as $image): ?>
+                    <li uk-slideshow-item="<?= $thumbCounter; ?>"
+                        class="uk-padding-remove uk-margin-remove uk-margin-small-bottom uk-width-auto">
+                        <a href="#">
+                            <img src="<?= $image->getData('small_image_url'); ?>"
+                                 width="100" height="100" alt="" />
+                        </a>
+                    </li>
+                    <?php $thumbCounter++; endforeach; ?>
+                </ul>
+                <ul class="uk-visible uk-hidden@m uk-slideshow-nav uk-dotnav"></ul>
+            </div>
+        </div>
+        <div class="main-gallery-items uk-width-expand@m uk-width-1-1 uk-position-relative" uk-height-viewport="offset-top: true; min: 400; offset-bottom: 20;">
+            <ul class="uk-slideshow-items" uk-lightbox="animation: push; slidenav: true; nav: dotnav; counter: true;">
+                <li>
+                    <?php if (!$mainImage || is_null($mainImage->getData('video_url'))): ?>
+                        <a href="<?= /* @noEscape */ $mainImage && $mainImage->getData('large_image_url') ? $mainImage->getData('large_image_url'): $helper->getDefaultPlaceholderUrl('image') ?>">
+                            <img
+                                loading="eager"
+                                alt="main product photo"
+                                src="<?= /* @noEscape */ $mainImageData ?>"
+                                width="<?= $imageWidth; ?>"
+                                height="<?= $imageHeight; ?>"
+                                uk-cover
+                            />
+                        </a>
+                    <?php else: ?>
+                        <a href="<?= $mainImage->getData('video_url'); ?>">
+                            <img
+                                loading="eager"
+                                alt="main product photo"
+                                src="<?= /* @noEscape */ $mainImageData ?>"
+                                uk-cover
+                            />
+                            <div class="uk-position-center">
+                                <span uk-overlay-icon="icon: play; ratio: 2"></span>
+                            </div>
+                            <?php if($image->getData('video_title') || $image->getData('video_description')): ?>
+                            <div class="uk-overlay uk-overlay-primary uk-position-bottom uk-position-medium uk-text-center uk-light uk-margin-remove">
+                                <h3 class="uk-margin-remove"><?= /* @noEscape */ $image->getData('video_title') ?></h3>
+                                <p class="uk-margin-remove"><?= /* @noEscape */ $image->getData('video_description') ?></p>
+                            </div>
+                            <?php endif; ?>
+                        </a>
+                    <?php endif; ?>
+                </li>
+                <?php foreach($images as $image): ?>
+                <?php
+                if ($image->getData('value_id') === $mainImage->getData('value_id')) {
+                    continue;
+                }
+                ?>
+                <li>
+                    <?php if (is_null($image->getData('video_url'))): ?>
+                        <a href="<?= /* @noEscape */ $image->getData('large_image_url') ?>">
+                            <img
+                                loading="lazy"
+                                alt="product photo"
+                                src="<?= /* @noEscape */ $image->getData('medium_image_url') ?>"
+                                uk-cover
+                            />
+                        </a>
+                    <?php else: ?>
+                        <a href="<?= $image->getData('video_url'); ?>">
+                            <img
+                                loading="lazy"
+                                alt="product photo"
+                                src="<?= /* @noEscape */ $image->getData('medium_image_url') ?>"
+                                uk-cover
+                            />
+                            <div class="uk-position-center">
+                                <span uk-overlay-icon="icon: play; ratio: 2"></span>
+                            </div>
+                            <?php if($image->getData('video_title') || $image->getData('video_description')): ?>
+                            <div class="uk-overlay uk-overlay-primary uk-position-bottom uk-text-center uk-light uk-margin-remove">
+                                <h3 class="uk-margin-remove"><?= /* @noEscape */ $image->getData('video_title') ?></h3>
+                                <p class="uk-margin-remove"><?= /* @noEscape */ $image->getData('video_description') ?></p>
+                            </div>
+                            <?php endif; ?>
+                        </a>
+                    <?php endif; ?>
+                </li>
+                <?php endforeach; ?>
+            </ul>
+            <div class="uk-position-top-right uk-position-small uk-flex">
+                <a class="uk-position-relative"
+                   href="#" uk-slidenav-previous uk-slideshow-item="previous"></a>
+                <a class="uk-position-relative"
+                   href="#" uk-slidenav-next uk-slideshow-item="next"></a>
+            </div>
+        </div>
+    </div>
+</div>

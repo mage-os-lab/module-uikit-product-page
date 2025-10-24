@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:MageOS_UIkitTheme:etc/uikit_whitelist.xsd">
+    <paths>
+        <path name="mage-os_code_product-page" xsi:type="string">app/code/MageOS/UIkitProductPage</path>
+        <path name="mage-os_vendor_product-page" xsi:type="string">vendor/mage-os/module-uikit-product-page</path>
+    </paths>
+</config>
